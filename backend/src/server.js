@@ -16,6 +16,20 @@ app.use(cors());
 app.use(express.json());
 
 // Rotas públicas de login; depois disso, tudo em /api exige token
+// Diagnóstico: abra /api/health no navegador para ver se o banco está conectado e com as tabelas
+app.get('/api/health', async (_req, res) => {
+  const env = { DATABASE_URL: Boolean(process.env.DATABASE_URL), JWT_SECRET: Boolean(process.env.JWT_SECRET) };
+  try {
+    const { rows } = await pool.query(
+      `SELECT t FROM unnest(ARRAY['users','courses','lessons','shop_items','login_attempts']) AS t
+        WHERE to_regclass('public.' || t) IS NULL`);
+    const missing = rows.map((r) => r.t);
+    res.status(missing.length ? 500 : 200).json({ ok: !missing.length, env, missingTables: missing });
+  } catch (err) {
+    res.status(500).json({ ok: false, env, db: dbProblem(err) ?? err.message });
+  }
+});
+
 app.use('/api/auth', authRouter);
 app.use('/api', requireAuth);
 
@@ -801,9 +815,19 @@ const dist = path.join(path.dirname(fileURLToPath(import.meta.url)), '../../fron
 app.use(express.static(dist));
 app.get('*', (_req, res) => res.sendFile(path.join(dist, 'index.html')));
 
-app.use((err, _req, res, _next) => {
-  console.error(err);
-  res.status(500).json({ error: 'Erro interno do servidor' });
+// Explica os problemas de banco mais comuns (aparece nos logs do Vercel e na resposta)
+function dbProblem(err) {
+  if (err.code === '42P01') return `Falta uma tabela no banco (${err.message}). Rode os arquivos SQL na Neon.`;
+  if (err.code === '42703') return `Falta uma coluna no banco (${err.message}). Rode os update_v*.sql na Neon.`;
+  if (['ECONNREFUSED', 'ENOTFOUND', 'ETIMEDOUT', '28P01', '3D000'].includes(err.code))
+    return `Não consegui conectar ao banco (${err.code}). Confira a variável DATABASE_URL.`;
+  return null;
+}
+
+app.use((err, req, res, _next) => {
+  const hint = dbProblem(err);
+  console.error(`[erro] ${req.method} ${req.path}:`, hint ?? '', err);
+  res.status(500).json({ error: hint ?? 'Erro interno do servidor' });
 });
 
 // No Vercel o app vira uma função (api/index.js); no computador ele abre a porta normalmente
