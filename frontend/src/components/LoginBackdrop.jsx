@@ -1,7 +1,7 @@
 // Desenhos decorativos do fundo da tela de login/cadastro.
 // Ficam atrás do cartão (z-0), não recebem cliques e são ignorados por leitores de tela.
 
-function Star({ className = '' }) {
+export function Star({ className = '' }) {
   return (
     <svg viewBox="0 0 24 24" className={className} fill="currentColor">
       <path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7.1L12 17.3 5.8 21l1.6-7.1L2 9.2l7.1-.6z" />
@@ -9,7 +9,7 @@ function Star({ className = '' }) {
   );
 }
 
-function Sparkle({ className = '' }) {
+export function Sparkle({ className = '' }) {
   return (
     <svg viewBox="0 0 24 24" className={className} fill="currentColor">
       <path d="M12 0c.6 6.4 5.6 11.4 12 12-6.4.6-11.4 5.6-12 12-.6-6.4-5.6-11.4-12-12C6.4 11.4 11.4 6.4 12 0z" />
@@ -17,7 +17,7 @@ function Sparkle({ className = '' }) {
   );
 }
 
-function MiniRobot({ className = '' }) {
+export function MiniRobot({ className = '' }) {
   return (
     <svg viewBox="0 0 80 90" className={className}>
       <line x1="40" y1="6" x2="40" y2="18" stroke="#7C3AED" strokeWidth="3" strokeLinecap="round" />
@@ -34,7 +34,7 @@ function MiniRobot({ className = '' }) {
   );
 }
 
-function Rocket({ className = '' }) {
+export function Rocket({ className = '' }) {
   return (
     <svg viewBox="0 0 64 64" className={className}>
       <path d="M32 4c10 8 14 20 12 34H20C18 24 22 12 32 4z" fill="#fff" stroke="#7C3AED" strokeWidth="3" strokeLinejoin="round" />
@@ -45,7 +45,7 @@ function Rocket({ className = '' }) {
   );
 }
 
-function Code({ children, className = '' }) {
+export function Code({ children, className = '' }) {
   return (
     <span className={`grid place-items-center rounded-2xl bg-white/70 font-mono font-extrabold shadow-sm ${className}`}>
       {children}

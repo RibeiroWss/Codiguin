@@ -1,5 +1,7 @@
 import { BarChart3, BookOpen, CircleHelp, Compass, LayoutGrid, ShoppingBag, Star, Trophy, UserRound, X } from 'lucide-react';
+import { useState } from 'react';
 import Logo from './Logo.jsx';
+import HelpModal from './HelpModal.jsx';
 
 const items = [
   { label: 'Painel', icon: LayoutGrid, to: '/' },
@@ -13,6 +15,7 @@ const items = [
 
 // No computador fica fixa ao lado; no celular vira uma gaveta que abre pelo botão de menu
 export default function Sidebar({ route, open = false, onClose }) {
+  const [help, setHelp] = useState(false);
   return (
     <>
     {open && <div className="fixed inset-0 z-40 bg-[rgba(24,18,56,.5)] lg:hidden" onClick={onClose} aria-hidden="true" />}
@@ -45,11 +48,13 @@ export default function Sidebar({ route, open = false, onClose }) {
             Bora explorar <span>›</span>
           </a>
         </div>
-        <a href="#/explorar" className="flex items-center gap-3 px-2 text-[13px] font-medium text-ink/80">
+        <button type="button" onClick={() => { onClose?.(); setHelp(true); }} aria-haspopup="dialog"
+                className="flex items-center gap-3 rounded-lg px-2 py-1 text-left text-[13px] font-medium text-ink/80 hover:text-brand-600">
           <CircleHelp size={18} strokeWidth={1.8} /> Ajuda e suporte
-        </a>
+        </button>
       </div>
     </aside>
+    {help && <HelpModal onClose={() => setHelp(false)} />}
     </>
   );
 }

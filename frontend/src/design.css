@@ -204,11 +204,27 @@ a.cg-nd.go,a.cg-nd{transition:transform .15s ease}a.cg-nd:hover{transform:transl
 @keyframes cgFloat{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-14px) rotate(4deg)}}
 .cg-login-bg .cg-float{animation:cgFloat 8s ease-in-out infinite;will-change:transform}
 
-/* Telas internas: fundo minimalista (mesma linguagem do login, bem mais discreto) */
-.cg-app-bg .cg-blob{position:absolute;border-radius:9999px;filter:blur(70px);opacity:.28}
-.cg-app-bg .cg-dots{background-image:radial-gradient(rgba(124,58,237,.10) 1.2px,transparent 1.2px);background-size:28px 28px;-webkit-mask-image:radial-gradient(circle at 100% 0,#000 0,transparent 340px),radial-gradient(circle at 0 100%,#000 0,transparent 300px);mask-image:radial-gradient(circle at 100% 0,#000 0,transparent 340px),radial-gradient(circle at 0 100%,#000 0,transparent 300px)}
-@keyframes cgDrift{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
-.cg-app-bg .cg-drift{animation:cgDrift 16s ease-in-out infinite}
-@media (max-width:1023px){.cg-app-bg .cg-blob{opacity:.2;filter:blur(50px)}}
+/* Telas internas: mesmo fundo do login (classes cg-login-bg + cg-app-bg).
+   Os pontinhos cobrem a tela toda, um pouco mais suaves no meio, para não brigar com o texto. */
+.cg-app-bg .cg-dots{-webkit-mask-image:radial-gradient(ellipse at center,rgba(0,0,0,.35) 30%,#000 80%);mask-image:radial-gradient(ellipse at center,rgba(0,0,0,.35) 30%,#000 80%)}
+@media (max-width:1023px){.cg-app-bg .cg-blob{filter:blur(50px)}}
+/* Faixas livres ao lado do conteúdo: --gw = largura da faixa, --gc = meio dela; --gs = escala dos desenhos */
+.cg-app-bg{--gw:max(28px,calc((100vw - 1380px) / 2 + 28px));--gc:calc(var(--gw) / 2);--gs:.42}
+.cg-app-bg .cg-gi{transform-origin:center top}
+.cg-app-bg .cg-gi.l{left:calc(200px + var(--gc));transform:translateX(-50%) scale(var(--gs))}
+.cg-app-bg .cg-gi.r{right:var(--gc);transform:translateX(50%) scale(var(--gs))}
+.cg-app-bg.fo{--gw:max(32px,calc((100vw - 1180px) / 2 + 32px))}
+.cg-app-bg.fo .cg-gi.l{left:var(--gc)}
+@media (min-width:1440px){.cg-app-bg{--gs:.6}}
+@media (min-width:1600px){.cg-app-bg{--gs:.85}}
+@media (min-width:1800px){.cg-app-bg{--gs:1}}
+@media (min-width:1280px){.cg-app-bg.fo{--gs:.6}}
+@media (min-width:1440px){.cg-app-bg.fo{--gs:.9}}
+@media (min-width:1600px){.cg-app-bg.fo{--gs:1}}
+
+/* Pop-up de Ajuda e suporte (mesmo estilo das notificações, no centro da tela) */
+.cg-hp{position:fixed;z-index:60;left:50%;top:50%;transform:translate(-50%,-50%);width:min(440px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow:auto;overflow-x:hidden;background:#fff;border-radius:18px;box-shadow:0 24px 60px rgba(24,18,56,.35);animation:cgPop .2s ease both}
+.cg-ov.hp{z-index:55}
+@keyframes cgPop{from{opacity:0;transform:translate(-50%,-46%) scale(.97)}to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
 
 @media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}

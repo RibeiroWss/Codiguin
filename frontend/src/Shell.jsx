@@ -73,7 +73,7 @@ export default function Shell({ onLogout }) {
   // A lição usa a tela inteira (modo foco), sem menu
   if (name === 'licao') return (
     <>
-      <AppBackdrop />
+      <AppBackdrop focus />
       <Licao key={`${params.id}-${params.pos}`} params={params} me={me} onReward={onReward} />
     </>
   );

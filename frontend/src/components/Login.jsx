@@ -4,6 +4,7 @@ import { api } from '../api.js';
 import { AVATAR_OPTIONS, Avatar, RobotHero } from './Avatars.jsx';
 import Logo from './Logo.jsx';
 import LoginBackdrop from './LoginBackdrop.jsx';
+import HelpModal from './HelpModal.jsx';
 
 const MAX = 20;
 const field = 'w-full rounded-xl border border-slate-300 px-4 py-3.5 text-sm outline-none placeholder:text-ink-soft focus:border-brand-500 focus:ring-2 focus:ring-brand-200';
@@ -17,6 +18,7 @@ export default function Login({ onEnter }) {
   const [busy, setBusy] = useState(false);
   const [created, setCreated] = useState(null); // { token, password, user }
   const [copied, setCopied] = useState(false);
+  const [help, setHelp] = useState(false);
 
   const isLogin = mode === 'login';
 
@@ -53,9 +55,9 @@ export default function Login({ onEnter }) {
       <LoginBackdrop />
       <header className="relative z-10 mx-auto flex w-full max-w-[920px] items-center justify-between">
         <Logo big href="#" />
-        <a href="#" className="flex items-center gap-2 text-xs font-semibold text-brand-600">
+        <button type="button" onClick={() => setHelp(true)} aria-haspopup="dialog" className="flex items-center gap-2 text-xs font-semibold text-brand-600">
           <CircleHelp size={15} /> Precisa de ajuda?
-        </a>
+        </button>
       </header>
 
       <main className="relative z-10 mx-auto mt-10 w-full max-w-[920px] flex-1">
@@ -177,6 +179,7 @@ export default function Login({ onEnter }) {
         <p className="flex items-center gap-2"><ShieldCheck size={14} /> Só um apelido. Nenhum dado pessoal para começar.</p>
         <a href="#" className="font-medium text-brand-600">Para famílias e educadores</a>
       </footer>
+      {help && <HelpModal onClose={() => setHelp(false)} />}
     </div>
   );
 }
