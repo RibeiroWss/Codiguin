@@ -1,8 +1,9 @@
 import { useState } from 'react';
-import { ArrowRight, Check, CircleHelp, Copy, ShieldCheck, Star } from 'lucide-react';
+import { ArrowRight, Check, CircleHelp, Copy, ShieldCheck } from 'lucide-react';
 import { api } from '../api.js';
 import { AVATAR_OPTIONS, Avatar, RobotHero } from './Avatars.jsx';
 import Logo from './Logo.jsx';
+import LoginBackdrop from './LoginBackdrop.jsx';
 
 const MAX = 20;
 const field = 'w-full rounded-xl border border-slate-300 px-4 py-3.5 text-sm outline-none placeholder:text-ink-soft focus:border-brand-500 focus:ring-2 focus:ring-brand-200';
@@ -48,15 +49,16 @@ export default function Login({ onEnter }) {
   }
 
   return (
-    <div className="flex min-h-screen flex-col bg-canvas px-6 py-8 sm:px-12">
-      <header className="mx-auto flex w-full max-w-[920px] items-center justify-between">
+    <div className="relative flex min-h-screen flex-col overflow-x-hidden bg-canvas px-6 py-8 sm:px-12">
+      <LoginBackdrop />
+      <header className="relative z-10 mx-auto flex w-full max-w-[920px] items-center justify-between">
         <Logo big href="#" />
         <a href="#" className="flex items-center gap-2 text-xs font-semibold text-brand-600">
           <CircleHelp size={15} /> Precisa de ajuda?
         </a>
       </header>
 
-      <main className="mx-auto mt-10 w-full max-w-[920px] flex-1">
+      <main className="relative z-10 mx-auto mt-10 w-full max-w-[920px] flex-1">
         <div className="grid overflow-hidden border border-slate-200 bg-white shadow-xl shadow-slate-200/60 md:grid-cols-2">
           {/* Painel esquerdo */}
           <section className="hidden flex-col bg-brand-50 p-9 md:flex">
@@ -67,15 +69,7 @@ export default function Login({ onEnter }) {
             <p className="mt-3 text-[13px] leading-snug text-[#5E5380]">
               Vou te acompanhar em cada descoberta. Vamos aprender coisas incríveis juntos?
             </p>
-            <RobotHero className="mx-auto mt-6 h-[250px]" />
-            <p className="mx-auto -mt-1 flex w-fit items-center gap-2 rounded-full bg-white px-4 py-2 text-[11px] text-[#5E5380] shadow-sm">
-              <Star size={14} className="text-orange-500" /> Grandes ideias começam com curiosidade.
-            </p>
-            <div className="mt-5 flex justify-center gap-1.5" aria-hidden="true">
-              <span className="h-1.5 w-6 rounded-full bg-brand-500" />
-              <span className="h-1.5 w-1.5 rounded-full bg-brand-200" />
-              <span className="h-1.5 w-1.5 rounded-full bg-brand-200" />
-            </div>
+            <RobotHero className="mx-auto my-auto h-[250px] pt-6" />
           </section>
 
           {/* Lado direito */}
@@ -179,7 +173,7 @@ export default function Login({ onEnter }) {
         </div>
       </main>
 
-      <footer className="mt-10 flex flex-col items-center gap-2 text-[11px] text-ink-soft">
+      <footer className="relative z-10 mt-10 flex flex-col items-center gap-2 text-[11px] text-ink-soft">
         <p className="flex items-center gap-2"><ShieldCheck size={14} /> Só um apelido. Nenhum dado pessoal para começar.</p>
         <a href="#" className="font-medium text-brand-600">Para famílias e educadores</a>
       </footer>
