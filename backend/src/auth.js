@@ -4,7 +4,11 @@ import { randomBytes, randomInt, scryptSync, timingSafeEqual } from 'node:crypto
 import { pool } from './db.js';
 import { levelOf } from './levels.js';
 
-const SECRET = process.env.JWT_SECRET ?? 'dev-secret-change-me';
+// Em produção, defina JWT_SECRET nas variáveis de ambiente. O valor abaixo serve só para testar no computador.
+const SECRET = process.env.JWT_SECRET || 'dev-secret-change-me';
+if (!process.env.JWT_SECRET && (process.env.VERCEL || process.env.NODE_ENV === 'production')) {
+  console.warn('[codiguin] JWT_SECRET não definido: defina uma frase longa e secreta nas variáveis de ambiente.');
+}
 const AVATARS = ['codiguin', 'gatinho', 'astro', 'panda'];
 
 const sign = (userId) => jwt.sign({ sub: userId }, SECRET, { expiresIn: '30d' });

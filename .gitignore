@@ -1,6 +1,46 @@
+# Dependências
 node_modules/
+
+# Builds
 dist/
+build/
+.vite/
+
+# Variáveis de ambiente (nunca commitar senhas e chaves)
 .env
 .env.*
 !.env.example
+
+# Vercel
 .vercel
+
+# Arquivos compactados e backups
+*.zip
+*.rar
+*.7z
+*.tar
+*.tar.gz
+*.bak
+*.dump
+*.sql.gz
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Sistema e editores
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/*
+!.vscode/extensions.json
+*.swp
+*.swo
+
+# Testes
+coverage/

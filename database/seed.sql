@@ -32,7 +32,7 @@ FROM (VALUES
 CROSS JOIN LATERAL unnest(v.titles) WITH ORDINALITY AS t(title, ord);
 
 -- Usuária de demonstração (nível 8, sem senha: só serve para popular dados)
-INSERT INTO users (name, xp, daily_goal_min) VALUES ('Letícia Rodrigues', 1100, 30);
+INSERT INTO users (name, xp, daily_goal_min) VALUES ('Aluna Demo', 1100, 30);
 
 INSERT INTO enrollments (user_id, course_id, lessons_done, last_accessed_at) VALUES
  (1, 1, 6, now() - interval '5 days'),
