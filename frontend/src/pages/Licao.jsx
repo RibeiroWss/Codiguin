@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowRight, Check, ChevronDown, Flame, Lightbulb, X, Zap } from 'lucide-react';
 import { api } from '../api.js';
 import { go } from '../router.js';
@@ -19,6 +19,29 @@ function Hearts({ lives, max = 3, size = 24 }) {
     </div>
   );
 }
+
+// Número que conta de 0 até o valor (quem pediu "menos movimento" vê direto o valor final)
+function CountUp({ to, delay = 0, duration = 900 }) {
+  const [n, setN] = useState(0);
+  const raf = useRef(0);
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !to) { setN(to); return undefined; }
+    const timer = setTimeout(() => {
+      const start = performance.now();
+      const tick = (t) => {
+        const k = Math.min((t - start) / duration, 1);
+        setN(Math.round(to * (1 - (1 - k) ** 3)));
+        if (k < 1) raf.current = requestAnimationFrame(tick);
+      };
+      raf.current = requestAnimationFrame(tick);
+    }, delay);
+    return () => { clearTimeout(timer); cancelAnimationFrame(raf.current); };
+  }, [to, delay, duration]);
+  return n;
+}
+
+// Atraso de cada parte da tela de conclusão (entra uma depois da outra)
+const at = (s) => ({ '--d': `${s}s` });
 
 function Confetti() {
   const colors = ['#7C3AED', '#F59E0B', '#059669', '#EF4444', '#3B82F6'];
@@ -68,6 +91,9 @@ export default function Licao({ params, me, onReward }) {
     ];
   }, [right, result, lives]);
 
+  // A tela de conclusão começa do topo, para as estrelas aparecerem
+  useEffect(() => { if (finished) window.scrollTo(0, 0); }, [finished]);
+
   if (error) {
     return (
       <div className="mx-auto max-w-[520px] p-10 text-center">
@@ -103,38 +129,42 @@ export default function Licao({ params, me, onReward }) {
   if (finished) {
     const f = finished;
     return (
-      <div className="relative min-h-screen bg-canvas">
+      <div className="cg-fin relative min-h-screen overflow-x-hidden bg-canvas">
         <Confetti />
-        <div className="relative mx-auto max-w-[760px] px-6 py-12 text-center">
-          <div className="flex justify-center gap-2" aria-label={`${f.stars} de 3 estrelas`}>
-            {[1, 2, 3].map((n) => <span key={n} style={{ animation: 'cgPop .6s ease both', animationDelay: `${n * 0.2}s` }}><Star on={n <= f.stars} size={64} /></span>)}
+        <div className="relative mx-auto max-w-[760px] px-4 py-10 text-center sm:px-6 sm:py-12">
+          <div className="flex justify-center gap-3" aria-label={`${f.stars} de 3 estrelas`}>
+            {[1, 2, 3].map((n) => (
+              <span key={n} className={`cg-star ${n <= f.stars ? 'on' : 'off'}`} style={at(0.15 + (n - 1) * 0.3)}>
+                <Star on={n <= f.stars} size={64} />
+              </span>
+            ))}
           </div>
-          <h1 className="mt-4 text-[32px] font-extrabold">{f.completedCourse ? 'Curso concluído!' : 'Lição concluída!'}</h1>
-          <p className="mt-1 text-sm text-ink-soft">{lesson.title}</p>
+          <h1 className="cg-in cg-rise mt-4 text-[28px] font-extrabold sm:text-[32px]" style={at(1.05)}>{f.completedCourse ? 'Curso concluído!' : 'Lição concluída!'}</h1>
+          <p className="cg-in mt-1 text-sm text-ink-soft" style={at(1.2)}>{lesson.title}</p>
 
-          <div className="mt-7 flex flex-wrap gap-3.5">
-            <div className="cg-tile"><b className="text-emerald-700">{f.replay ? '+0' : `+${f.xpGained}`} XP</b><span>{f.replay ? 'Lição repetida' : 'XP ganho'}</span></div>
-            <div className="cg-tile"><b>{f.stars}/3</b><span>estrelas</span></div>
-            <div className="cg-tile"><b>{f.mistakes}</b><span>{f.mistakes === 1 ? 'erro corrigido' : 'erros corrigidos'}</span></div>
-            <div className="cg-tile"><b>{f.minutes}/{f.dailyGoal}</b><span>min hoje</span></div>
+          <div className="mt-7 grid grid-cols-2 gap-3 sm:flex sm:flex-wrap sm:gap-3.5">
+            <div className="cg-tile cg-in cg-popin" style={at(1.35)}><b className="text-emerald-700">+<CountUp to={f.replay ? 0 : f.xpGained} delay={1450} /> XP</b><span>{f.replay ? 'Lição repetida' : 'XP ganho'}</span></div>
+            <div className="cg-tile cg-in cg-popin" style={at(1.45)}><b>{f.stars}/3</b><span>estrelas</span></div>
+            <div className="cg-tile cg-in cg-popin" style={at(1.55)}><b>{f.mistakes}</b><span>{f.mistakes === 1 ? 'erro corrigido' : 'erros corrigidos'}</span></div>
+            <div className="cg-tile cg-in cg-popin" style={at(1.65)}><b>{f.minutes}/{f.dailyGoal}</b><span>min hoje</span></div>
           </div>
 
           <div className="mt-5 grid gap-4 text-left sm:grid-cols-2">
-            <div className="cg-sx p-5">
+            <div className="cg-sx cg-in p-5" style={at(1.85)}>
               <p className="text-[11px] font-bold uppercase text-ink-soft">Seu nível</p>
               <p className="mt-1 text-2xl font-extrabold">Nível {f.level}{f.leveledUp && <span className="cg-chip g ml-2 align-middle">Subiu!</span>}</p>
-              <div className="mt-3 h-2 rounded-full bg-slate-100"><div className="h-full rounded-full bg-brand-500" style={{ width: `${(f.xpInLevel / f.levelSize) * 100}%` }} /></div>
+              <div className="mt-3 h-2 rounded-full bg-slate-100"><div className="h-full rounded-full bg-brand-500" style={{ width: `${(f.xpInLevel / f.levelSize) * 100}%`, animationDelay: '2.1s' }} /></div>
               <p className="mt-2 text-[11px] text-ink-soft">{f.xpInLevel}/{f.levelSize} XP neste nível</p>
             </div>
-            <div className="cg-sx p-5">
+            <div className="cg-sx cg-in p-5" style={at(1.95)}>
               <p className="text-[11px] font-bold uppercase text-ink-soft">{course.title}</p>
               <p className="mt-1 text-2xl font-extrabold">{f.lessonsDone} de {f.totalLessons}</p>
-              <div className="mt-3 h-2 rounded-full bg-slate-100"><div className="h-full rounded-full bg-emerald-600" style={{ width: `${(f.lessonsDone / f.totalLessons) * 100}%` }} /></div>
+              <div className="mt-3 h-2 rounded-full bg-slate-100"><div className="h-full rounded-full bg-emerald-600" style={{ width: `${(f.lessonsDone / f.totalLessons) * 100}%`, animationDelay: '2.2s' }} /></div>
               <p className="mt-2 text-[11px] text-ink-soft">{f.completedCourse ? 'Trilha completa!' : 'lições concluídas'}</p>
             </div>
           </div>
 
-          <div className="cg-ai mt-4 text-left">
+          <div className="cg-ai cg-in cg-slide mt-4 text-left" style={at(2.25)}>
             <div className="flex items-center gap-3">
               <span className="grid h-11 w-11 place-items-center overflow-hidden rounded-xl bg-brand-100"><Avatar id="codiguin" className="h-9 w-9" /></span>
               <b className="text-sm">O que o Codiguin IA notou</b>
@@ -142,7 +172,7 @@ export default function Licao({ params, me, onReward }) {
             <p><Rich text={f.summary} /></p>
           </div>
 
-          <div className="mt-7 flex flex-wrap justify-center gap-3">
+          <div className="cg-in mt-7 flex flex-wrap justify-center gap-3" style={at(2.5)}>
             <a href={`#/curso/${id}`} className="cg-btn g">Voltar ao curso</a>
             {f.nextPosition
               ? <a href={`#/curso/${id}/licao/${f.nextPosition}`} className="cg-btn">Próxima lição <ArrowRight size={14} /></a>
