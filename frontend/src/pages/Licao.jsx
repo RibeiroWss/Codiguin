@@ -7,6 +7,7 @@ import Heart, { fmtLives } from '../components/Heart.jsx';
 import Rich from '../components/Rich.jsx';
 import ChatBubble from '../components/ChatBubble.jsx';
 import FeedbackChat from '../components/FeedbackChat.jsx';
+import { celebrate } from '../celebrate.js';
 
 const LETTERS = ['A', 'B', 'C'];
 const Star = ({ on, size = 22 }) => <span style={{ color: on ? '#F59E0B' : '#CBD2E6', fontSize: size, lineHeight: 1 }}>★</span>;
@@ -87,7 +88,7 @@ export default function Licao({ params, me, onReward }) {
       const r = await api.answerLesson(id, lesson.position, choice);
       setResult(r);
       setLives(r.lives);
-      if (r.correct) onReward(r);
+      if (r.correct) { celebrate('small'); onReward(r); }
     } catch (e) { setError(e.message); }
     finally { setBusy(false); }
   }

@@ -4,6 +4,7 @@ import { api } from '../api.js';
 import { Avatar } from '../components/Avatars.jsx';
 import { ShopArt } from '../components/ShopArt.jsx';
 import Section, { PageBanner } from '../components/Section.jsx';
+import { celebrate } from '../celebrate.js';
 
 const fmt = (n) => n.toLocaleString('pt-BR');
 const Art = ({ item, size, icon }) => <ShopArt slug={item.slug} size={size} icon={icon} codiguin={<Avatar id="codiguin" className="h-[72px] w-[72px]" />} />;
@@ -93,7 +94,7 @@ export default function Loja({ version, onReward, me }) {
     setBusy(true); setError('');
     try {
       await api.buyItem(confirm.id);
-      setBought(confirm); setConfirm(null);
+      setBought(confirm); setConfirm(null); celebrate('shop');
       await load(); onReward({});
     } catch (e) { setError(e.message); setConfirm(null); }
     finally { setBusy(false); }

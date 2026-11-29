@@ -12,6 +12,7 @@ import Curso from './pages/Curso.jsx';
 import Loja from './pages/Loja.jsx';
 import Licao from './pages/Licao.jsx';
 import ChatBubble from './components/ChatBubble.jsx';
+import { celebrate } from './celebrate.js';
 
 const PAGES = { painel: Painel, cursos: MeusCursos, explorar: Explorar, conquistas: Conquistas, loja: Loja, progresso: Progresso };
 const TITLES = { painel: 'Meu Painel', cursos: 'Meus Cursos', explorar: 'Explorar', conquistas: 'Conquistas', loja: 'Loja', progresso: 'Meu progresso', curso: 'Meus Cursos' };
@@ -61,7 +62,7 @@ export default function Shell({ onLogout }) {
 
   const onReward = useCallback((result) => {
     const msg = rewardMessage(result);
-    if (msg) setToast(msg);
+    if (msg) { setToast(msg); celebrate('big'); } // nível novo, curso concluído, troféu ou curso liberado
     setVersion((v) => v + 1);
   }, []);
 
@@ -77,7 +78,7 @@ export default function Shell({ onLogout }) {
       <Sidebar route={NAV[name]} open={menuOpen} onClose={() => setMenuOpen(false)} />
       <div className="min-w-0 flex-1">
         <Topbar user={me} title={TITLES[name]} onLogout={onLogout} version={version} onMenu={() => setMenuOpen(true)} />
-        <main className="mx-auto max-w-[1180px] p-4 pb-24 sm:p-7">
+        <main key={route} className="cg-page mx-auto max-w-[1180px] p-4 pb-24 sm:p-7">
           <Page version={version} onReward={onReward} params={params} me={me} />
         </main>
       </div>
@@ -85,7 +86,7 @@ export default function Shell({ onLogout }) {
       <ChatBubble />
 
       {toast && (
-        <div role="status" className="fixed bottom-20 left-1/2 z-50 w-[calc(100vw-32px)] max-w-max -translate-x-1/2 rounded-xl text-center sm:bottom-6 bg-ink px-5 py-3 text-sm font-semibold text-white shadow-lg">
+        <div role="status" className="cg-toast fixed bottom-20 left-1/2 z-50 w-[calc(100vw-32px)] max-w-max -translate-x-1/2 rounded-xl text-center sm:bottom-6 bg-ink px-5 py-3 text-sm font-semibold text-white shadow-lg">
           {toast}
         </div>
       )}

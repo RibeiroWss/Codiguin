@@ -25,12 +25,12 @@ export default function Topbar({ user, title, onLogout, version, onMenu }) {
       </label>
 
       <div className="ml-auto flex flex-none items-center gap-1.5 sm:gap-4">
-        <span className="flex items-center gap-1.5 whitespace-nowrap rounded-full bg-brand-100 px-2.5 py-2 text-xs font-bold text-brand-600 sm:px-3.5">
+        <span key={user.balance ?? user.xp} className="cg-bump flex items-center gap-1.5 whitespace-nowrap rounded-full bg-brand-100 px-2.5 py-2 text-xs font-bold text-brand-600 sm:px-3.5">
           <Zap size={14} /> {(user.balance ?? user.xp).toLocaleString('pt-BR')} XP
         </span>
         <button onClick={() => setOpen((o) => !o)} aria-label="Notificações" aria-expanded={open}
                 className={`relative grid h-9 w-9 place-items-center rounded-[10px] ${open ? 'bg-brand-100 text-brand-600' : 'hover:bg-slate-100'}`}>
-          <Bell size={19} strokeWidth={1.8} />
+          <Bell size={19} strokeWidth={1.8} className={unread > 0 ? 'cg-ring' : ''} />
           {unread > 0 && <span className="absolute right-[7px] top-[7px] h-2 w-2 rounded-full bg-orange-500" />}
         </button>
         <div className="flex items-center gap-1 sm:gap-3 sm:border-l sm:border-[#B9C1DA] sm:pl-4">

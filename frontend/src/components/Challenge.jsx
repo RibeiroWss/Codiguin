@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { ArrowRight, Clock, Star, Zap } from 'lucide-react';
 import { api } from '../api.js';
 import Section from './Section.jsx';
+import { celebrate } from '../celebrate.js';
 
 export default function Challenge({ challenge, onSolved }) {
   const [open, setOpen] = useState(false);
@@ -14,7 +15,7 @@ export default function Challenge({ challenge, onSolved }) {
     e.preventDefault();
     const res = await api.answerChallenge(challenge.id, answer);
     setFeedback(res.correct ? `Isso! +${res.xpGained} XP` : 'Quase! Tente de novo.');
-    if (res.correct) onSolved(res);
+    if (res.correct) { celebrate('small'); onSolved(res); }
   }
 
   return (

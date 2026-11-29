@@ -20,7 +20,7 @@ export default function CourseCard({ c }) {
   const t = THEMES[c.theme];
   const meta = c.locked ? c.lockReason : c.completed ? 'Curso concluído. Mandou bem!' : `Lição ${c.lessonsDone + 1} · ${c.nextLesson}`;
   return (
-    <article className="overflow-hidden cg-card">
+    <article className="overflow-hidden cg-card cg-lift">
       <a href={`#/curso/${c.id}`} className={`relative flex h-[68px] items-center gap-4 px-5 ${t.banner}`}>
         <span className="grid h-11 w-11 place-items-center rounded-xl bg-white text-[22px]" aria-hidden="true">{c.locked ? '🔒' : c.emoji}</span>
         <span className={`font-mono text-base font-bold ${t.text}`}>{c.bannerText}</span>

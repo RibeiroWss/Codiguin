@@ -130,3 +130,43 @@ body{background:#D2D7E8!important}
   .cg-sbd{padding:16px}.cg-sh{padding:13px 16px}.cg-pgh{padding:18px}
   .cg-fh{padding:12px 16px;gap:10px}.cg-fw{padding:18px 16px 32px}
 }
+
+/* ---------- Animações (todas somem com "reduzir movimento" no aparelho) ---------- */
+@keyframes cgUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes cgGrow{from{transform:scaleX(0)}}
+@keyframes cgRing{0%,60%,100%{transform:rotate(0)}64%{transform:rotate(16deg)}70%{transform:rotate(-14deg)}76%{transform:rotate(10deg)}82%{transform:rotate(-6deg)}88%{transform:rotate(3deg)}}
+@keyframes cgBump{0%{transform:scale(1)}40%{transform:scale(1.18)}100%{transform:scale(1)}}
+@keyframes cgDrop{from{opacity:0;transform:translateY(-8px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes cgToast{from{opacity:0;transform:translate(-50%,16px)}to{opacity:1;transform:translate(-50%,0)}}
+
+/* Página e cartões entram suavemente */
+.cg-page{animation:cgUp .35s ease both}
+.cg-page .cg-sx,.cg-page .cg-card,.cg-page .cg-pgh{animation:cgUp .45s ease both}
+.cg-page .cg-sx:nth-of-type(2),.cg-page .cg-card:nth-of-type(2){animation-delay:.06s}
+.cg-page .cg-sx:nth-of-type(3),.cg-page .cg-card:nth-of-type(3){animation-delay:.12s}
+.cg-page .cg-sx:nth-of-type(n+4),.cg-page .cg-card:nth-of-type(n+4){animation-delay:.18s}
+
+/* Barras de progresso enchem ao aparecer */
+.rounded-full>.h-full.rounded-full[style*="width"]{transform-origin:left;animation:cgGrow .9s cubic-bezier(.2,.8,.2,1) .15s both;transition:width .6s ease}
+
+/* Botões e cartões respondem ao toque */
+.cg-btn,.cg-opt{transition:transform .12s ease,background-color .15s ease,border-color .15s ease}
+.cg-btn:active:not(:disabled),.cg-opt:active:not(:disabled){transform:scale(.96)}
+.cg-lift{transition:transform .2s ease,box-shadow .2s ease}
+@media(hover:hover){.cg-lift:hover{transform:translateY(-4px);box-shadow:0 10px 22px rgba(30,30,70,.16)}}
+a.cg-nd.go,a.cg-nd{transition:transform .15s ease}a.cg-nd:hover{transform:translateY(-3px) scale(1.05)}
+
+/* Sininho balança quando tem novidade; XP pula quando muda */
+.cg-ring{transform-origin:50% 2px;animation:cgRing 3s ease-in-out infinite}
+.cg-bump{animation:cgBump .45s ease}
+
+/* Trilha: robô do "Você está aqui" balançando e estrelas aparecendo */
+.cg-bub i{animation:cgBob 1.6s ease-in-out infinite}
+.cg-sts>*{animation:cgPop .4s ease both}.cg-sts>*:nth-child(2){animation-delay:.1s}.cg-sts>*:nth-child(3){animation-delay:.2s}
+
+/* Painel de notificações, aviso de recompensa e logo */
+.cg-np{animation:cgDrop .2s ease both}
+.cg-toast{animation:cgToast .35s ease both}
+.cg-logo .lg{animation:cgBob 3s ease-in-out infinite}
+
+@media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
