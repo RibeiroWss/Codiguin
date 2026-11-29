@@ -20,10 +20,10 @@ export default function Courses({ initial }) {
     <Section title="Bora continuar a aventura 🚀" sub="Suas missões de código estão aqui" tinted
       right={(
         <div className="flex flex-wrap items-center gap-2">
-          <div className="flex gap-1.5" role="tablist">
+          <div className="flex max-w-full gap-1.5 overflow-x-auto" role="tablist">
             {TABS.map((t) => (
               <button key={t.id} role="tab" aria-selected={tab === t.id} onClick={() => setTab(t.id)}
-                      className={`rounded-lg px-3.5 py-2 text-[11px] font-semibold ${
+                      className={`whitespace-nowrap rounded-lg px-3.5 py-2 text-[11px] font-semibold ${
                         tab === t.id ? 'bg-brand-100 text-brand-600' : 'text-ink-soft hover:bg-slate-200/70'}`}>
                 {t.label}
               </button>

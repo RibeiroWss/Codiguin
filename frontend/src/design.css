@@ -117,3 +117,16 @@ body{background:#D2D7E8!important}
 /* Faixa branca atrás de toda a trilha (fases, estrelas e linha pontilhada) */
 .cg-strip{position:absolute;left:50%;transform:translateX(-50%);top:20px;bottom:20px;width:104px;border-radius:52px;background:rgba(255,255,255,.9);box-shadow:0 0 0 3px rgba(255,255,255,.55),0 10px 26px rgba(30,60,90,.14)}
 .cg-tr:last-child{min-height:0}
+
+/* Celular: trilha mais compacta e cartão da corrida sem sobrepor o texto */
+@media(max-width:480px){
+  .cg-tr{grid-template-columns:1fr 70px 1fr;min-height:112px}
+  .cg-nd{width:58px;height:58px;font-size:21px}.cg-nd.c{width:66px;height:66px}.cg-nd.g{font-size:27px}
+  .cg-nc:after{top:88px}
+  .cg-lb{margin-top:8px}.cg-lb b{font-size:12px}.cg-lb span{font-size:11px}
+  .cg-lb.l{padding-right:10px;padding-left:10px}.cg-lb.r{padding-left:10px;padding-right:10px}
+  .cg-bub{gap:6px;padding:6px 10px 6px 6px;font-size:11px}.cg-bub i{width:30px;height:30px}
+  .cg-rn .tx{left:16px;right:16px}.cg-rn .fl{top:38px;left:16px;right:auto}
+  .cg-sbd{padding:16px}.cg-sh{padding:13px 16px}.cg-pgh{padding:18px}
+  .cg-fh{padding:12px 16px;gap:10px}.cg-fw{padding:18px 16px 32px}
+}

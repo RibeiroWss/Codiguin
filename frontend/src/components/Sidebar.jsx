@@ -1,4 +1,4 @@
-import { BarChart3, BookOpen, CircleHelp, Compass, LayoutGrid, ShoppingBag, Star, Trophy } from 'lucide-react';
+import { BarChart3, BookOpen, CircleHelp, Compass, LayoutGrid, ShoppingBag, Star, Trophy, X } from 'lucide-react';
 import Logo from './Logo.jsx';
 
 const items = [
@@ -10,16 +10,24 @@ const items = [
   { label: 'Meu progresso', icon: BarChart3, to: '/progresso' },
 ];
 
-export default function Sidebar({ route }) {
+// No computador fica fixa ao lado; no celular vira uma gaveta que abre pelo botão de menu
+export default function Sidebar({ route, open = false, onClose }) {
   return (
-    <aside className="sticky top-0 hidden h-screen w-[180px] shrink-0 flex-col border-r border-slate-200 bg-white cg-side px-4 py-6 lg:flex">
-      <Logo />
+    <>
+    {open && <div className="fixed inset-0 z-40 bg-[rgba(24,18,56,.5)] lg:hidden" onClick={onClose} aria-hidden="true" />}
+    <aside className={`${open ? 'fixed inset-y-0 left-0 z-50 flex w-[260px] overflow-y-auto shadow-2xl' : 'hidden'} h-screen shrink-0 flex-col border-r border-slate-200 bg-white cg-side px-4 py-6 lg:sticky lg:top-0 lg:z-auto lg:flex lg:w-[180px] lg:shadow-none`}>
+      <div className="flex items-center justify-between">
+        <Logo />
+        <button onClick={onClose} aria-label="Fechar menu" className="grid h-9 w-9 place-items-center rounded-[10px] text-ink-soft hover:bg-slate-100 lg:hidden">
+          <X size={20} />
+        </button>
+      </div>
       <p className="mb-5 mt-2 text-[11px] text-ink-soft">Um pouquinho a cada dia</p>
 
       <p className="mb-2 mt-3 text-[10px] font-medium uppercase tracking-wide text-ink-soft">Seu espaço</p>
       <nav className="space-y-1">
         {items.map(({ label, icon: Icon, to }) => (
-          <a key={label} href={`#${to}`} aria-current={route === to ? 'page' : undefined}
+          <a key={label} href={`#${to}`} onClick={onClose} aria-current={route === to ? 'page' : undefined}
              className={`flex items-center gap-3 rounded-xl px-3 py-2.5 text-[13px] font-medium ${
                route === to ? 'bg-brand-100 text-brand-600' : 'text-ink/80 hover:bg-slate-50'}`}>
             <Icon size={18} strokeWidth={1.8} /> {label}
@@ -41,5 +49,6 @@ export default function Sidebar({ route }) {
         </a>
       </div>
     </aside>
+    </>
   );
 }

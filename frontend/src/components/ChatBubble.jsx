@@ -41,8 +41,8 @@ export default function ChatBubble({ lesson }) {
     <>
       {!open && (
         <button onClick={() => setOpen(true)} aria-label="Conversar com o Codiguin"
-                className="fixed bottom-5 right-5 z-30 flex items-center gap-2 rounded-full bg-brand-500 px-5 py-3 text-[13px] font-bold text-white shadow-lg hover:bg-brand-600">
-          <MessageCircle size={18} /> Conversar com o Codiguin
+                className="fixed bottom-4 right-4 z-30 flex items-center gap-2 rounded-full bg-brand-500 p-4 text-[13px] font-bold text-white shadow-lg hover:bg-brand-600 sm:bottom-5 sm:right-5 sm:px-5 sm:py-3">
+          <MessageCircle size={18} /> <span className="hidden sm:inline">Conversar com o Codiguin</span>
         </button>
       )}
       {open && (

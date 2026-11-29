@@ -34,6 +34,9 @@ export default function Shell({ onLogout }) {
   const [me, setMe] = useState(null);
   const [version, setVersion] = useState(0); // sobe a cada ação, para as páginas recarregarem
   const [toast, setToast] = useState('');
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  useEffect(() => { setMenuOpen(false); }, [route]); // fecha o menu ao trocar de página
 
   useEffect(() => { api.me().then(setMe).catch(() => {}); }, [version]);
 
@@ -71,10 +74,10 @@ export default function Shell({ onLogout }) {
 
   return (
     <div className="flex min-h-screen">
-      <Sidebar route={NAV[name]} />
+      <Sidebar route={NAV[name]} open={menuOpen} onClose={() => setMenuOpen(false)} />
       <div className="min-w-0 flex-1">
-        <Topbar user={me} title={TITLES[name]} onLogout={onLogout} version={version} />
-        <main className="mx-auto max-w-[1180px] p-7">
+        <Topbar user={me} title={TITLES[name]} onLogout={onLogout} version={version} onMenu={() => setMenuOpen(true)} />
+        <main className="mx-auto max-w-[1180px] p-4 pb-24 sm:p-7">
           <Page version={version} onReward={onReward} params={params} me={me} />
         </main>
       </div>
@@ -82,7 +85,7 @@ export default function Shell({ onLogout }) {
       <ChatBubble />
 
       {toast && (
-        <div role="status" className="fixed bottom-6 left-1/2 z-50 -translate-x-1/2 rounded-xl bg-ink px-5 py-3 text-sm font-semibold text-white shadow-lg">
+        <div role="status" className="fixed bottom-20 left-1/2 z-50 w-[calc(100vw-32px)] max-w-max -translate-x-1/2 rounded-xl text-center sm:bottom-6 bg-ink px-5 py-3 text-sm font-semibold text-white shadow-lg">
           {toast}
         </div>
       )}
