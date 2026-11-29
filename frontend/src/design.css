@@ -1,0 +1,119 @@
+/* Estilos especiais do protótipo (trilha, lição, notificações...). O resto usa Tailwind. */
+@keyframes cgPulse{0%{box-shadow:0 0 0 0 rgba(124,58,237,.55)}100%{box-shadow:0 0 0 22px rgba(124,58,237,0)}}
+@keyframes cgPop{0%{transform:scale(.6);opacity:0}70%{transform:scale(1.12)}100%{transform:scale(1);opacity:1}}
+@keyframes cgFall{0%{transform:translateY(-30px) rotate(0);opacity:0}15%{opacity:1}100%{transform:translateY(520px) rotate(360deg);opacity:0}}
+@keyframes cgBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes cgGround{0%{background-position:0 0}100%{background-position:-48px 0}}
+@keyframes cgShake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+
+/* Cartão de seção do protótipo */
+.cg-sx{background:#fff;border:1px solid #D6DBE9;border-radius:18px;box-shadow:0 1px 3px rgba(30,30,70,.07);overflow:hidden}
+.cg-sh{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 16px;padding:15px 22px;border-bottom:1px solid #E3E7F1;background:#F9FAFD}
+.cg-sh h2{margin:0;font-size:16px;font-weight:800}.cg-sh .hs{margin:2px 0 0;font-size:11px;color:#6B7280}
+.cg-sbd{padding:22px}.cg-sbd.t{background:#F3F4FA}.cg-sbd.z{padding:0}
+.cg-chip{display:inline-flex;align-items:center;gap:6px;border-radius:99px;padding:5px 11px;font-size:10px;font-weight:700;background:#EDE4FF;color:#6D28D9}
+.cg-chip.o{background:#FFEDD5;color:#C2410C}.cg-chip.g{background:#D1FAE5;color:#047857}
+.cg-btn{display:inline-flex;align-items:center;justify-content:center;gap:24px;border-radius:8px;padding:10px 16px;font-size:12px;font-weight:700;background:#7C3AED;color:#fff;text-decoration:none;border:0;cursor:pointer}
+.cg-btn:hover{background:#6D28D9}.cg-btn.w{background:#fff;color:#5B21B6}.cg-btn.w:hover{background:#F6F1FF}
+.cg-btn.g{background:#fff;color:#5B21B6;border:1px solid #D6DBE9}.cg-btn.off,.cg-btn:disabled{background:#E5E7EB;color:#9CA3AF;cursor:not-allowed}
+.cg-pgh{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;background:#F1EAFF;border:1px solid #CDB8FF;border-radius:18px;padding:22px 26px}
+
+/* Trilha do curso */
+.cg-tr{display:grid;grid-template-columns:1fr 104px 1fr;align-items:stretch;min-height:132px}
+.cg-nc{position:relative;display:flex;flex-direction:column;align-items:center}
+.cg-nc:after{content:"";position:absolute;top:108px;bottom:0;border-left:4px dotted #B9C1DA}
+.cg-nc.d:after{border-color:#34D399}.cg-nc.z:after{display:none}
+.cg-nd{display:grid;place-items:center;width:76px;height:76px;border-radius:50%;font-size:26px;font-weight:800;background:#D5D9E8;color:#6B7280;box-shadow:0 5px 0 #B9C1DA;border:0;cursor:default;text-decoration:none}
+a.cg-nd,button.cg-nd.go{cursor:pointer}
+.cg-nd.d{background:#059669;color:#fff;box-shadow:0 5px 0 #047857}
+.cg-nd.c{width:88px;height:88px;background:#7C3AED;color:#fff;box-shadow:0 6px 0 #5B21B6;animation:cgPulse 1.6s ease-out infinite}
+.cg-nd.g{background:#FDE68A;box-shadow:0 5px 0 #D9A400;font-size:34px}
+.cg-sts{display:flex;gap:2px;margin-top:8px;height:16px}
+.cg-lb{align-self:start;margin-top:14px}.cg-lb.l{text-align:right;padding-right:18px}.cg-lb.r{padding-left:18px}
+.cg-lb b{display:block;font-size:14px}.cg-lb span{display:block;margin-top:3px;font-size:12px;color:#6B7280}
+.cg-bub{align-self:start;margin-top:8px;display:flex;align-items:center;gap:10px;width:fit-content;background:#fff;border:2px solid #7C3AED;border-radius:16px;padding:8px 14px 8px 8px;font-size:12px;font-weight:700;color:#5B21B6;box-shadow:0 3px 0 #DCCBFF;animation:cgPop .6s ease both}
+.cg-bub i{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:#EDE4FF}
+
+/* Lição */
+.cg-fh{display:flex;align-items:center;gap:16px;padding:16px 32px;background:#fff;border-bottom:1px solid #B9C1DA}
+.cg-fh .x{display:grid;place-items:center;flex:none;width:40px;height:40px;border-radius:12px;background:#EEF0F9;color:#4B5563}
+.cg-steps{flex:1;display:flex;gap:6px}.cg-steps i{flex:1;height:12px;border-radius:99px;background:#E5E7EB}.cg-steps i.d{background:#059669}.cg-steps i.c{background:#7C3AED}
+.cg-fw{max-width:1180px;margin:0 auto;padding:26px 32px 40px}
+.cg-code{margin:14px 0 0;padding:16px 18px;border-radius:14px;background:#1E1B3A;color:#E9E4FF;font:13px/1.6 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap}
+.cg-opt{display:flex;align-items:center;gap:14px;width:100%;text-align:left;border:2px solid #D6DBE9;border-radius:14px;padding:13px 16px;background:#fff;font-size:14px;font-weight:600;cursor:pointer;box-shadow:0 2px 0 #E3E7F1}
+.cg-opt b{display:grid;place-items:center;flex:none;width:30px;height:30px;border-radius:9px;background:#EEF0F9;font-size:13px}
+.cg-opt:hover:not(:disabled){border-color:#BDA5F5}.cg-opt.sel{border-color:#7C3AED;background:#F6F1FF}.cg-opt.sel b{background:#7C3AED;color:#fff}
+.cg-opt.bad{border-color:#EF4444;background:#FEE2E2;animation:cgShake .4s}.cg-opt.bad b{background:#EF4444;color:#fff}
+.cg-opt.ok{border-color:#059669;background:#D1FAE5}.cg-opt.ok b{background:#059669;color:#fff}.cg-opt.dim{opacity:.55}
+.cg-fbk{border-radius:18px;padding:22px 26px;display:grid;grid-template-columns:200px 1fr;gap:24px;align-items:start;box-shadow:0 2px 6px rgba(30,30,70,.14)}
+@media(max-width:760px){.cg-fbk{grid-template-columns:1fr}.cg-tr{grid-template-columns:1fr 84px 1fr}}
+.cg-fbk.bad{background:#FEE2E2;border:2px solid #FCA5A5}.cg-fbk.ok{background:#D1FAE5;border:2px solid #6EE7B7}
+.cg-fbk .st{display:flex;flex-direction:column;gap:12px}
+.cg-fbk .big2{display:grid;place-items:center;width:64px;height:64px;border-radius:50%;color:#fff;animation:cgPop .5s ease both}
+.cg-fbk.bad .big2{background:#EF4444}.cg-fbk.ok .big2{background:#059669}
+.cg-fbk h2{margin:0;font-size:22px}.cg-fbk.bad h2{color:#B91C1C}.cg-fbk.ok h2{color:#047857}
+.cg-ai{background:#fff;border-radius:16px;padding:18px 20px;box-shadow:0 1px 3px rgba(30,30,70,.12)}
+.cg-ai p{margin:12px 0 0;font-size:14px;line-height:1.55}
+.cg-tile{flex:1;background:#fff;border:1px solid #B9C1DA;border-radius:16px;padding:16px;text-align:center;box-shadow:0 2px 0 #D0D6E8}
+.cg-tile b{display:block;font-size:26px;font-weight:800}.cg-tile span{display:block;margin-top:2px;font-size:11px;color:#6B7280}
+.cg-cf{position:absolute;top:0;width:10px;height:16px;border-radius:3px;animation:cgFall 4s linear infinite}
+.cg-qs{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid #E3E7F1;font-size:13px}.cg-qs:first-child{border-top:0}
+.cg-qs span{display:grid;place-items:center;flex:none;width:24px;height:24px;border-radius:50%;background:#E5E7EB;color:#6B7280}.cg-qs.d span{background:#D1FAE5;color:#047857}
+
+/* Notificações */
+.cg-ov{position:fixed;inset:0;background:rgba(24,18,56,.5);z-index:40}
+.cg-np{position:fixed;z-index:50;top:62px;right:16px;width:min(410px,calc(100vw - 32px));max-height:calc(100vh - 80px);overflow:auto;background:#fff;border-radius:18px;box-shadow:0 24px 60px rgba(24,18,56,.35)}
+.cg-ni{display:flex;gap:14px;padding:16px 20px;border-bottom:1px solid #EEF0F6;position:relative}.cg-ni.u{background:#FAF7FF}
+.cg-ni .tl{display:grid;place-items:center;flex:none;width:40px;height:40px;border-radius:12px}
+.cg-ni b{display:block;font-size:13px}.cg-ni p{margin:3px 0 0;font-size:12px;line-height:1.4;color:#4B5563}.cg-ni small{display:block;margin-top:6px;font-size:10px;color:#9CA3AF}
+.cg-ni .dot{position:absolute;right:18px;top:20px;width:8px;height:8px;border-radius:99px;background:#7C3AED}
+
+/* Logo */
+.cg-logo{display:inline-flex;align-items:center;gap:9px;font:700 22px/1 Fredoka,Inter,sans-serif;letter-spacing:-.01em;text-decoration:none}
+.cg-logo .lg{display:grid;place-items:center;width:40px;height:40px;border-radius:13px;background:linear-gradient(145deg,#9B6CFF,#5B21B6);box-shadow:0 3px 0 #4C1D95}
+.cg-logo .nm{background:linear-gradient(90deg,#4C1D95,#7C3AED);-webkit-background-clip:text;background-clip:text;color:transparent}
+.cg-logo.big{font-size:40px;gap:14px}.cg-logo.big .lg{width:62px;height:62px;border-radius:19px;box-shadow:0 4px 0 #4C1D95,0 10px 20px rgba(91,33,182,.3)}
+
+/* Popover Missões da lição */
+.cg-pop{position:absolute;z-index:20;left:0;right:0;top:calc(100% + 8px);background:#fff;border:1px solid #D6DBE9;border-radius:16px;padding:14px 18px;box-shadow:0 18px 40px rgba(24,18,56,.25)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+
+/* Faixa do robozinho correndo (igual ao protótipo) */
+@keyframes cgRun{0%{left:-70px}100%{left:calc(100% + 10px)}}
+@keyframes cgLegA{0%{transform:rotate(-38deg)}100%{transform:rotate(38deg)}}@keyframes cgLegB{0%{transform:rotate(38deg)}100%{transform:rotate(-38deg)}}
+@keyframes cgArmA{0%{transform:rotate(40deg)}100%{transform:rotate(-40deg)}}@keyframes cgArmB{0%{transform:rotate(-40deg)}100%{transform:rotate(40deg)}}
+@keyframes cgLines{0%{opacity:0;transform:translateX(6px)}50%{opacity:.9}100%{opacity:0;transform:translateX(-10px)}}
+.cg-rn{position:relative;overflow:hidden;height:96px;border-radius:18px;background:#E6DBFF;border:1px solid #BDA5F5;box-shadow:0 2px 6px rgba(80,40,160,.14)}
+.cg-rn .gr{position:absolute;left:0;right:0;bottom:16px;height:3px;border-radius:3px;background:repeating-linear-gradient(90deg,#8B5CF6 0 24px,transparent 24px 48px);animation:cgGround .5s linear infinite;opacity:.55}
+.cg-rn .rb{position:absolute;bottom:19px;width:64px;height:64px;animation:cgRun 6.5s linear infinite}.cg-rn .rb svg{width:64px;height:64px;overflow:visible;animation:cgBob .4s ease-in-out infinite}
+.cg-rn .lA{transform-origin:27px 46px;animation:cgLegA .4s ease-in-out infinite alternate}.cg-rn .lB{transform-origin:37px 46px;animation:cgLegB .4s ease-in-out infinite alternate}
+.cg-rn .aA{transform-origin:21px 36px;animation:cgArmA .4s ease-in-out infinite alternate}.cg-rn .aB{transform-origin:43px 36px;animation:cgArmB .4s ease-in-out infinite alternate}
+.cg-rn .sp{animation:cgLines .4s linear infinite}
+.cg-rn .tx{position:absolute;left:22px;top:14px;font-size:13px;font-weight:800;color:#4C1D95}
+.cg-rn .fl{position:absolute;right:20px;top:14px;display:flex;align-items:center;gap:6px;background:#fff;border-radius:99px;padding:5px 11px;font-size:10px;font-weight:700;color:#C2410C}
+
+/* Divisões e sombras marcadas (camada final do protótipo) */
+body{background:#D2D7E8!important}
+.cg-sx{border-color:#A9B2CE;box-shadow:0 3px 10px rgba(30,30,70,.18)}
+.cg-sh{background:#E1E4F2;border-bottom-color:#B9C1DA}
+.cg-sbd.t{background:#E4E7F3}
+.cg-sbd .cd,.cg-sbd .pan,.cg-sbd .tc{border-color:#B9C1DA;box-shadow:0 1px 2px rgba(30,30,70,.06)}
+.cg-hr{border-top:1px solid #C9CFE3}.cg-vs{border-left:1px solid #C9CFE3}
+.cg-pgh{background:#E6DBFF;border-color:#BDA5F5;box-shadow:0 2px 6px rgba(80,40,160,.12)}
+.cg-side,.cg-top{border-color:#B9C1DA!important}
+.cg-card{background:#fff;border:1px solid #B9C1DA;border-radius:16px;box-shadow:0 1px 2px rgba(30,30,70,.06);overflow:hidden}
+
+/* Tela da lição: no celular a resposta vem logo depois da lição; no computador fica embaixo, de ponta a ponta */
+.cg-lw{display:grid;gap:20px;grid-template-areas:"lesson" "fb" "aside"}
+.cg-lw>.l{grid-area:lesson;min-width:0}.cg-lw>.a{grid-area:aside;min-width:0}.cg-lw>.f{grid-area:fb;min-width:0}
+@media(min-width:1024px){.cg-lw{grid-template-columns:1.7fr 1fr;grid-template-areas:"lesson aside" "fb fb";align-items:start}}
+
+/* Trilha com cenário: texto legível sobre o desenho */
+.cg-lb{background:rgba(255,255,255,.84);border-radius:12px;padding-top:7px;padding-bottom:8px;width:fit-content}.cg-lb.l{justify-self:end;padding-left:14px}.cg-lb.r{justify-self:start;padding-right:14px}.cg-lb span{color:#4B5563}
+
+/* Fases com borda branca: destacam do cenário */
+@keyframes cgPulse2{0%{box-shadow:0 6px 0 #5B21B6,0 3px 0 6px #fff,0 0 0 6px rgba(124,58,237,.55)}100%{box-shadow:0 6px 0 #5B21B6,0 3px 0 6px #fff,0 0 0 26px rgba(124,58,237,0)}}.cg-nd{box-shadow:0 5px 0 #B9C1DA,0 3px 0 6px #fff,0 9px 18px 6px rgba(30,50,90,.18)}.cg-nd.d{box-shadow:0 5px 0 #047857,0 3px 0 6px #fff,0 9px 18px 6px rgba(30,50,90,.18)}.cg-nd.g{box-shadow:0 5px 0 #D9A400,0 3px 0 6px #fff,0 9px 18px 6px rgba(30,50,90,.18)}.cg-nd.c{animation:cgPulse2 1.6s ease-out infinite}
+
+/* Faixa branca atrás de toda a trilha (fases, estrelas e linha pontilhada) */
+.cg-strip{position:absolute;left:50%;transform:translateX(-50%);top:20px;bottom:20px;width:104px;border-radius:52px;background:rgba(255,255,255,.9);box-shadow:0 0 0 3px rgba(255,255,255,.55),0 10px 26px rgba(30,60,90,.14)}
+.cg-tr:last-child{min-height:0}

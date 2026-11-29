@@ -1,0 +1,45 @@
+import { BarChart3, BookOpen, CircleHelp, Compass, LayoutGrid, ShoppingBag, Star, Trophy } from 'lucide-react';
+import Logo from './Logo.jsx';
+
+const items = [
+  { label: 'Painel', icon: LayoutGrid, to: '/' },
+  { label: 'Meus Cursos', icon: BookOpen, to: '/cursos' },
+  { label: 'Explorar', icon: Compass, to: '/explorar' },
+  { label: 'Conquistas', icon: Trophy, to: '/conquistas' },
+  { label: 'Loja', icon: ShoppingBag, to: '/loja' },
+  { label: 'Meu progresso', icon: BarChart3, to: '/progresso' },
+];
+
+export default function Sidebar({ route }) {
+  return (
+    <aside className="sticky top-0 hidden h-screen w-[180px] shrink-0 flex-col border-r border-slate-200 bg-white cg-side px-4 py-6 lg:flex">
+      <Logo />
+      <p className="mb-5 mt-2 text-[11px] text-ink-soft">Um pouquinho a cada dia</p>
+
+      <p className="mb-2 mt-3 text-[10px] font-medium uppercase tracking-wide text-ink-soft">Seu espaço</p>
+      <nav className="space-y-1">
+        {items.map(({ label, icon: Icon, to }) => (
+          <a key={label} href={`#${to}`} aria-current={route === to ? 'page' : undefined}
+             className={`flex items-center gap-3 rounded-xl px-3 py-2.5 text-[13px] font-medium ${
+               route === to ? 'bg-brand-100 text-brand-600' : 'text-ink/80 hover:bg-slate-50'}`}>
+            <Icon size={18} strokeWidth={1.8} /> {label}
+          </a>
+        ))}
+      </nav>
+
+      <div className="mt-auto space-y-6">
+        <div className="rounded-2xl bg-brand-50 p-3.5">
+          <Star size={20} className="text-brand-500" strokeWidth={1.6} />
+          <p className="mt-2 text-xs font-bold">Grandes ideias começam pequenas.</p>
+          <p className="mt-1 text-[11px] leading-snug text-ink-soft">Experimente algo novo hoje. Seu próximo “aha!” está esperando.</p>
+          <a href="#/explorar" className="mt-3 flex w-full items-center justify-between rounded-lg bg-white px-3 py-2 text-[11px] font-semibold text-brand-600">
+            Bora explorar <span>›</span>
+          </a>
+        </div>
+        <a href="#/explorar" className="flex items-center gap-3 px-2 text-[13px] font-medium text-ink/80">
+          <CircleHelp size={18} strokeWidth={1.8} /> Ajuda e suporte
+        </a>
+      </div>
+    </aside>
+  );
+}
