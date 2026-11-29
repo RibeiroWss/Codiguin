@@ -191,4 +191,10 @@ a.cg-nd.go,a.cg-nd{transition:transform .15s ease}a.cg-nd:hover{transform:transl
 /* Simetria: cartões lado a lado ficam da mesma altura e o corpo ocupa o espaço que sobra */
 .cg-sx{display:flex;flex-direction:column}.cg-sx>.cg-sbd{flex:1 1 auto}
 
+
+/* Logo: o "g" não é mais cortado (o degradê do texto precisa de espaço para a perna das letras) */
+.cg-logo{flex-shrink:0;white-space:nowrap}
+.cg-logo .nm{display:inline-block;line-height:1.3;padding:.06em .04em .14em 0;margin-bottom:-.1em}
+.cg-logo .lg{flex:none}
+
 @media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
