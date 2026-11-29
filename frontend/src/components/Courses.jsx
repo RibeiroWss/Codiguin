@@ -33,7 +33,7 @@ export default function Courses({ initial }) {
         </div>
       )}>
       <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
-        {courses.length === 0 && <p className="text-sm text-ink-soft">Nada por aqui ainda. Que tal começar um curso novo?</p>}
+        {courses.length === 0 && <p className="col-span-full text-sm text-ink-soft">Nada por aqui ainda. Que tal começar um curso novo?</p>}
         {courses.map((c) => <CourseCard key={c.id} c={c} />)}
         <a href="#/explorar" className="flex min-h-[200px] flex-col items-center justify-center gap-1.5 rounded-2xl border-2 border-dashed border-[#C9CFE3] p-6 text-center text-xs font-bold text-brand-600 hover:bg-white/60">
           <span className="grid h-11 w-11 place-items-center rounded-2xl bg-brand-100"><Compass size={22} /></span>

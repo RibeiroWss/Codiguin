@@ -20,6 +20,6 @@ export function matchRoute(route) {
   let m;
   if ((m = route.match(/^\/curso\/(\d+)\/licao(?:\/(\d+))?$/))) return { name: 'licao', params: { id: Number(m[1]), pos: m[2] ? Number(m[2]) : null } };
   if ((m = route.match(/^\/curso\/(\d+)$/))) return { name: 'curso', params: { id: Number(m[1]) } };
-  const simple = { '/': 'painel', '/cursos': 'cursos', '/explorar': 'explorar', '/conquistas': 'conquistas', '/loja': 'loja', '/progresso': 'progresso' };
+  const simple = { '/': 'painel', '/cursos': 'cursos', '/explorar': 'explorar', '/conquistas': 'conquistas', '/loja': 'loja', '/progresso': 'progresso', '/perfil': 'perfil' };
   return { name: simple[route] ?? 'painel', params: {} };
 }

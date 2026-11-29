@@ -36,7 +36,7 @@ export default function Painel({ version, onReward }) {
 
       <Courses initial={data.courses} />
 
-      <div className="grid items-start gap-5 lg:grid-cols-[1.25fr_1fr]">
+      <div className="grid gap-5 lg:grid-cols-[1.25fr_1fr]">
         <Challenge challenge={data.challenge} onSolved={onReward} />
         <Trophies trophies={data.trophies} />
       </div>

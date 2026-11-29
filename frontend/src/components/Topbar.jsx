@@ -34,13 +34,15 @@ export default function Topbar({ user, title, onLogout, version, onMenu }) {
           {unread > 0 && <span className="absolute right-[7px] top-[7px] h-2 w-2 rounded-full bg-orange-500" />}
         </button>
         <div className="flex items-center gap-1 sm:gap-3 sm:border-l sm:border-[#B9C1DA] sm:pl-4">
-          <span className="hidden h-10 w-10 place-items-center sm:grid overflow-hidden rounded-xl bg-brand-100">
-            <Avatar id={user.avatar} className="h-9 w-9" />
-          </span>
-          <div className="hidden leading-tight sm:block">
-            <p className="text-xs font-bold">{user.name}</p>
-            <p className="text-[11px] text-ink-soft">Nível {user.level}</p>
-          </div>
+          <a href="#/perfil" title="Meu perfil" aria-label="Meu perfil" className="flex items-center gap-3 rounded-xl hover:opacity-90">
+            <span className="grid h-9 w-9 place-items-center sm:h-10 sm:w-10 overflow-hidden rounded-xl bg-brand-100">
+              <Avatar id={user.avatar} className="h-8 w-8 sm:h-9 sm:w-9" />
+            </span>
+            <div className="hidden leading-tight sm:block">
+              <p className="text-xs font-bold">{user.name}</p>
+              <p className="text-[11px] text-ink-soft">Nível {user.level}</p>
+            </div>
+          </a>
           <button onClick={onLogout} aria-label="Sair" title="Sair" className="rounded-lg p-2 text-ink-soft hover:bg-slate-100">
             <LogOut size={17} />
           </button>

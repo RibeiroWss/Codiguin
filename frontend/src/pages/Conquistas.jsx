@@ -24,7 +24,7 @@ export default function Conquistas({ version }) {
       <PageBanner title="Conquistas" sub="Cada bug resolvido merece um troféu!"
         right={<span className="cg-chip">{data.earnedCount} de {data.total}</span>} />
 
-      <div className="grid items-start gap-5 lg:grid-cols-2">
+      <div className="grid gap-5 lg:grid-cols-2">
         <Section title="Seu mural" sub="Troféus que já são seus">
           {earned.length === 0 && <p className="text-sm text-ink-soft">Seu primeiro troféu está logo ali. Bora fazer uma lição?</p>}
           <ul className="flex flex-wrap gap-4">
@@ -69,11 +69,11 @@ export default function Conquistas({ version }) {
             ))}
           </div>
         )}>
-        <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <ul className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
           {items.map((a) => {
             const Icon = a.earned ? ACH_ICONS[a.icon] ?? ACH_ICONS.trophy : Lock;
             return (
-              <li key={a.id} className={`rounded-2xl border border-line p-5 text-center ${a.earned ? 'bg-white' : 'bg-slate-50'}`}>
+              <li key={a.id} className={`rounded-2xl border border-line p-3 text-center sm:p-5 ${a.earned ? 'bg-white' : 'bg-slate-50'}`}>
                 <span className={`mx-auto grid h-14 w-14 place-items-center rounded-2xl ${a.earned ? ACH_COLORS[a.theme] : 'bg-slate-200 text-ink-soft'}`}><Icon size={24} strokeWidth={1.7} /></span>
                 <h3 className={`mt-3 text-[13px] font-bold ${a.earned ? '' : 'text-slate-600'}`}>{a.name}</h3>
                 <p className="mt-1 text-[11px] text-ink-soft">{a.description}</p>

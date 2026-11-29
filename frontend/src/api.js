@@ -63,6 +63,7 @@ export const api = {
   catalog: () => request('/api/catalog'),
   achievements: () => request('/api/achievements'),
   progress: () => request('/api/progress'),
+  profile: () => request('/api/profile'),
   courses: (tab) => request(`/api/courses?tab=${tab}`),
   course: (id) => request(`/api/courses/${id}`),
   lesson: (id, pos) => request(`/api/courses/${id}/lessons/${pos}`),

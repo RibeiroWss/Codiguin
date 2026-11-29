@@ -358,6 +358,24 @@ app.get('/api/progress', async (req, res, next) => {
   } catch (err) { next(err); }
 });
 
+// Meu perfil: o que falta nas outras rotas (estrelas por curso, desafios acertados, desde quando joga)
+app.get('/api/profile', async (req, res, next) => {
+  try {
+    const userId = getUserId(req);
+    const [user, stars, challenges] = await Promise.all([
+      pool.query('SELECT created_at AS "memberSince" FROM users WHERE id = $1', [userId]),
+      pool.query('SELECT course_id AS "courseId", SUM(stars)::int AS stars FROM lesson_progress WHERE user_id = $1 GROUP BY course_id', [userId]),
+      pool.query('SELECT COUNT(DISTINCT (challenge_id, day))::int AS solved FROM challenge_attempts WHERE user_id = $1 AND correct', [userId]),
+    ]);
+    if (!user.rows[0]) return res.status(401).json(SESSION_EXPIRED);
+    res.json({
+      memberSince: user.rows[0].memberSince,
+      challengesSolved: challenges.rows[0].solved,
+      courseStars: Object.fromEntries(stars.rows.map((r) => [r.courseId, r.stars])),
+    });
+  } catch (err) { next(err); }
+});
+
 /* ---------- Página do curso (trilha) ---------- */
 const MAX_LIVES = 3;
 const livesOf = (mistakes) => Math.max(MAX_LIVES - mistakes * 0.5, 0);

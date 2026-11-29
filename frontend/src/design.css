@@ -187,4 +187,8 @@ a.cg-nd.go,a.cg-nd{transition:transform .15s ease}a.cg-nd:hover{transform:transl
 .cg-star.on:after{content:"";position:absolute;inset:-6px;border-radius:50%;border:3px solid #FBBF24;opacity:0;animation:cgRing2 .7s ease-out calc(var(--d) + .45s) both;pointer-events:none}
 .cg-star.off{animation:cgStarOff .45s ease var(--d) both}
 
+
+/* Simetria: cartões lado a lado ficam da mesma altura e o corpo ocupa o espaço que sobra */
+.cg-sx{display:flex;flex-direction:column}.cg-sx>.cg-sbd{flex:1 1 auto}
+
 @media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}

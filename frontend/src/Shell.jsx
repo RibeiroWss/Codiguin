@@ -11,12 +11,13 @@ import Progresso from './pages/Progresso.jsx';
 import Curso from './pages/Curso.jsx';
 import Loja from './pages/Loja.jsx';
 import Licao from './pages/Licao.jsx';
+import Perfil from './pages/Perfil.jsx';
 import ChatBubble from './components/ChatBubble.jsx';
 import { celebrate } from './celebrate.js';
 
-const PAGES = { painel: Painel, cursos: MeusCursos, explorar: Explorar, conquistas: Conquistas, loja: Loja, progresso: Progresso };
-const TITLES = { painel: 'Meu Painel', cursos: 'Meus Cursos', explorar: 'Explorar', conquistas: 'Conquistas', loja: 'Loja', progresso: 'Meu progresso', curso: 'Meus Cursos' };
-const NAV = { painel: '/', cursos: '/cursos', explorar: '/explorar', conquistas: '/conquistas', loja: '/loja', progresso: '/progresso', curso: '/cursos' };
+const PAGES = { painel: Painel, cursos: MeusCursos, explorar: Explorar, conquistas: Conquistas, loja: Loja, progresso: Progresso, perfil: Perfil };
+const TITLES = { painel: 'Meu Painel', cursos: 'Meus Cursos', explorar: 'Explorar', conquistas: 'Conquistas', loja: 'Loja', progresso: 'Meu progresso', perfil: 'Meu perfil', curso: 'Meus Cursos' };
+const NAV = { painel: '/', cursos: '/cursos', explorar: '/explorar', conquistas: '/conquistas', loja: '/loja', progresso: '/progresso', perfil: '/perfil', curso: '/cursos' };
 
 // Junta as novidades de uma ação (nível novo, curso liberado, troféu...) em uma frase
 export function rewardMessage(r) {

@@ -48,7 +48,7 @@ export default function Progresso({ version }) {
         </div>
       </Section>
 
-      <div className="grid items-start gap-5 lg:grid-cols-[1.6fr_1fr]">
+      <div className="grid gap-5 lg:grid-cols-[1.6fr_1fr]">
         <Section title="Sua semana de código" sub={`Meta diária: ${data.goal} min`}>
           <div className="flex h-[170px] items-end gap-3.5">
             {data.week.map((d, i) => (
@@ -72,7 +72,7 @@ export default function Progresso({ version }) {
         </Section>
       </div>
 
-      <div className="grid items-start gap-5 lg:grid-cols-2">
+      <div className="grid gap-5 lg:grid-cols-2">
         <Section title="Seus superpoderes" sub="O quanto você já dominou de cada assunto">
           {data.skills.map((s, i) => (
             <div key={s.topic} className="mb-4 last:mb-0">

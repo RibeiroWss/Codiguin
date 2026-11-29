@@ -1,4 +1,4 @@
-import { BarChart3, BookOpen, CircleHelp, Compass, LayoutGrid, ShoppingBag, Star, Trophy, X } from 'lucide-react';
+import { BarChart3, BookOpen, CircleHelp, Compass, LayoutGrid, ShoppingBag, Star, Trophy, UserRound, X } from 'lucide-react';
 import Logo from './Logo.jsx';
 
 const items = [
@@ -8,6 +8,7 @@ const items = [
   { label: 'Conquistas', icon: Trophy, to: '/conquistas' },
   { label: 'Loja', icon: ShoppingBag, to: '/loja' },
   { label: 'Meu progresso', icon: BarChart3, to: '/progresso' },
+  { label: 'Meu perfil', icon: UserRound, to: '/perfil' },
 ];
 
 // No computador fica fixa ao lado; no celular vira uma gaveta que abre pelo botão de menu
@@ -15,7 +16,7 @@ export default function Sidebar({ route, open = false, onClose }) {
   return (
     <>
     {open && <div className="fixed inset-0 z-40 bg-[rgba(24,18,56,.5)] lg:hidden" onClick={onClose} aria-hidden="true" />}
-    <aside className={`${open ? 'fixed inset-y-0 left-0 z-50 flex w-[260px] overflow-y-auto shadow-2xl' : 'hidden'} h-screen shrink-0 flex-col border-r border-slate-200 bg-white cg-side px-4 py-6 lg:sticky lg:top-0 lg:z-auto lg:flex lg:w-[180px] lg:shadow-none`}>
+    <aside className={`${open ? 'fixed inset-y-0 left-0 z-50 flex w-[260px] overflow-y-auto shadow-2xl' : 'hidden'} h-screen shrink-0 flex-col border-r border-slate-200 bg-white cg-side px-4 py-6 lg:sticky lg:top-0 lg:z-auto lg:flex lg:w-[200px] lg:shadow-none`}>
       <div className="flex items-center justify-between">
         <Logo />
         <button onClick={onClose} aria-label="Fechar menu" className="grid h-9 w-9 place-items-center rounded-[10px] text-ink-soft hover:bg-slate-100 lg:hidden">

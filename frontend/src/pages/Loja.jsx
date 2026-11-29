@@ -12,7 +12,7 @@ const Art = ({ item, size, icon }) => <ShopArt slug={item.slug} size={size} icon
 function ItemCard({ item, balance, onBuy, onEquip }) {
   const missing = item.price - balance;
   return (
-    <div className={`flex flex-col items-center rounded-2xl border border-[#B9C1DA] bg-white px-4 pb-4 pt-5 text-center shadow-[0_1px_2px_rgba(30,30,70,.06)]`}>
+    <div className={`flex flex-col items-center rounded-2xl border border-[#B9C1DA] bg-white px-3 pb-3 pt-4 text-center sm:px-4 sm:pb-4 sm:pt-5 shadow-[0_1px_2px_rgba(30,30,70,.06)]`}>
       <div className={!item.owned && missing > 0 ? 'opacity-80 grayscale-[.55]' : ''}><Art item={item} /></div>
       <h3 className="mt-3.5 text-sm font-bold">{item.name}</h3>
       <p className="mt-1 min-h-[30px] text-[11px] leading-snug text-ink-soft">{item.description}</p>
@@ -48,7 +48,7 @@ function Group({ title, sub, items, balance, onBuy, onEquip }) {
   const shown = items.filter((i) => tab === 'all' || (tab === 'mine' ? i.owned : !i.owned && i.price <= balance));
   return (
     <Section title={title} sub={sub} tinted right={<Tabs value={tab} onChange={setTab} counts={counts} />}>
-      <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
         {shown.map((i) => <ItemCard key={i.id} item={i} balance={balance} onBuy={onBuy} onEquip={onEquip} />)}
         {tab === 'all' && (
           <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-[#B9C1DA] bg-[#F3F4FA] p-5 text-center">
