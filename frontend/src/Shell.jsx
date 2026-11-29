@@ -13,6 +13,7 @@ import Loja from './pages/Loja.jsx';
 import Licao from './pages/Licao.jsx';
 import Perfil from './pages/Perfil.jsx';
 import ChatBubble from './components/ChatBubble.jsx';
+import AppBackdrop from './components/AppBackdrop.jsx';
 import { celebrate } from './celebrate.js';
 
 const PAGES = { painel: Painel, cursos: MeusCursos, explorar: Explorar, conquistas: Conquistas, loja: Loja, progresso: Progresso, perfil: Perfil };
@@ -70,12 +71,18 @@ export default function Shell({ onLogout }) {
   if (!me) return <p className="p-10 text-ink-soft">Carregando…</p>;
 
   // A lição usa a tela inteira (modo foco), sem menu
-  if (name === 'licao') return <Licao key={`${params.id}-${params.pos}`} params={params} me={me} onReward={onReward} />;
+  if (name === 'licao') return (
+    <>
+      <AppBackdrop />
+      <Licao key={`${params.id}-${params.pos}`} params={params} me={me} onReward={onReward} />
+    </>
+  );
 
   const Page = name === 'curso' ? Curso : PAGES[name];
 
   return (
     <div className="flex min-h-screen">
+      <AppBackdrop />
       <Sidebar route={NAV[name]} open={menuOpen} onClose={() => setMenuOpen(false)} />
       <div className="min-w-0 flex-1">
         <Topbar user={me} title={TITLES[name]} onLogout={onLogout} version={version} onMenu={() => setMenuOpen(true)} />

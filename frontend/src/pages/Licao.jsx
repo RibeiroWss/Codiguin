@@ -129,7 +129,7 @@ export default function Licao({ params, me, onReward }) {
   if (finished) {
     const f = finished;
     return (
-      <div className="cg-fin relative min-h-screen overflow-x-hidden bg-canvas">
+      <div className="cg-fin relative min-h-screen overflow-x-hidden">
         <Confetti />
         <div className="relative mx-auto max-w-[760px] px-4 py-10 text-center sm:px-6 sm:py-12">
           <div className="flex justify-center gap-3" aria-label={`${f.stars} de 3 estrelas`}>
@@ -195,7 +195,7 @@ export default function Licao({ params, me, onReward }) {
     : 'Leia com calma e escolha a alternativa que você acha certa. Eu estou aqui com você!';
 
   return (
-    <div className="min-h-screen bg-canvas">
+    <div className="min-h-screen">
       <ChatBubble lesson={{ courseId: Number(id), position: lesson.position }} />
       <header className="cg-fh">
         <a href={`#/curso/${id}`} className="x" aria-label="Sair da lição"><X size={20} /></a>

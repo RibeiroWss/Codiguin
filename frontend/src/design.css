@@ -204,4 +204,11 @@ a.cg-nd.go,a.cg-nd{transition:transform .15s ease}a.cg-nd:hover{transform:transl
 @keyframes cgFloat{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-14px) rotate(4deg)}}
 .cg-login-bg .cg-float{animation:cgFloat 8s ease-in-out infinite;will-change:transform}
 
+/* Telas internas: fundo minimalista (mesma linguagem do login, bem mais discreto) */
+.cg-app-bg .cg-blob{position:absolute;border-radius:9999px;filter:blur(70px);opacity:.28}
+.cg-app-bg .cg-dots{background-image:radial-gradient(rgba(124,58,237,.10) 1.2px,transparent 1.2px);background-size:28px 28px;-webkit-mask-image:radial-gradient(circle at 100% 0,#000 0,transparent 340px),radial-gradient(circle at 0 100%,#000 0,transparent 300px);mask-image:radial-gradient(circle at 100% 0,#000 0,transparent 340px),radial-gradient(circle at 0 100%,#000 0,transparent 300px)}
+@keyframes cgDrift{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.cg-app-bg .cg-drift{animation:cgDrift 16s ease-in-out infinite}
+@media (max-width:1023px){.cg-app-bg .cg-blob{opacity:.2;filter:blur(50px)}}
+
 @media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
