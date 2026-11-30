@@ -35,7 +35,7 @@
 
 ## Sobre
 
-O **Codiguin** é um site em que a criança aprende lógica de programação em trilhas curtas, com lições interativas, vidas, estrelas, XP, níveis, troféus e uma loja de avatares. Um robozinho, o Codiguin, explica cada resposta e pode conversar com a criança por meio de uma IA opcional, sempre com regras de segurança voltadas ao público infantil.
+O **Codiguin** é um site em que a criança aprende lógica de programação em trilhas curtas, com lições interativas, vidas, estrelas, XP, níveis, troféus e uma loja de avatares. Um robozinho, o Codiguin, explica cada resposta e pode conversar com a criança por meio de uma IA opcional, sempre com regras de segurança voltadas ao público infantil. Você pode encontrar o Codiguin em: https://codiguin-omega.vercel.app/#/
 
 ## Funcionalidades
 
